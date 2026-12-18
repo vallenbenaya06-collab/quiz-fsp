@@ -1,5 +1,4 @@
 <?php
-
 require_once("parent.php");
 
 class soal extends orangtua {
@@ -21,11 +20,6 @@ class soal extends orangtua {
             }
         }
         return $pages;
-    }
-
-    public function getTotalHalaman() {
-        $pages = $this->getAllPages();
-        return !empty($pages) ? count($pages) : 1;
     }
 
     public function getSoalByHalaman($halaman_ke) {

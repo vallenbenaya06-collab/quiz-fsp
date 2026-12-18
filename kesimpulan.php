@@ -8,7 +8,6 @@ $soalObj = new soal();
 $jawabanObj = new jawaban();
 
 $semua_soal = $soalObj->getAllSoal();
-
 $skor_akhir = 0;
 ?>
 <!DOCTYPE html>
@@ -20,9 +19,11 @@ $skor_akhir = 0;
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Halaman Kesimpulan</h1>
-        <p>Berikut adalah hasil evaluasi dari pengerjaan kuis Anda:</p>
+    <main class="container">
+        <header>
+            <h1>Halaman Kesimpulan</h1>
+            <p>Berikut adalah hasil evaluasi dari pengerjaan kuis Anda:</p>
+        </header>
 
         <?php if (empty($semua_soal)): ?>
             <p>Tidak ada data soal yang dapat ditampilkan.</p>
@@ -47,7 +48,6 @@ $skor_akhir = 0;
                     if ($is_benar) {
                         $skor_akhir += 10;
                     } else {
-                        
                         $data_benar = $jawabanObj->getJawabanBenar($idsoal);
                         $isi_benar = $data_benar ? $data_benar['isi_jawaban'] : "-";
                     }
@@ -78,10 +78,10 @@ $skor_akhir = 0;
                 Skor Akhir : <?php echo $skor_akhir; ?>
             </div>
 
-            <div style="margin-top: 25px; text-align: center;">
-                <a href="index.php?action=reset" class="btn btn-primary" style="padding: 10px 25px; font-size: 15px;">PLAY AGAIN</a>
+            <div class="aksi-ulang">
+                <a href="index.php?action=reset" class="btn btn-primary">PLAY AGAIN</a>
             </div>
         <?php endif; ?>
-    </div>
+    </main>
 </body>
 </html>

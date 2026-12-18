@@ -1,4 +1,3 @@
-
 CREATE DATABASE IF NOT EXISTS `fullstack`;
 USE `fullstack`;
 
@@ -26,14 +25,14 @@ CREATE TABLE `jawaban` (
 INSERT INTO `soal` (`idsoal`, `nomor`, `pertanyaan`, `halaman_ke`) VALUES
 (1, 1, 'Siapakah nama saudara kembar dari Upin?', 1),
 (2, 2, 'Planet apakah yang posisinya paling dekat dengan Matahari di tata surya kita?', 1),
-(3, 3, 'Berikut ini adalah nama teman-teman Upin dan Ipin, KECUALI...', 2),
-(4, 4, 'Ibu kota dari negara Jepang adalah...', 2),
+(3, 3, 'Berikut ini adalah nama teman-teman Upin dan Ipin, KECUALI...', 1),
+(4, 4, 'Ibu kota dari negara Jepang adalah...', 1),
 (5, 5, 'Mamalia terbesar di dunia yang masih hidup di bumi saat ini adalah...', 2),
-(6, 6, 'Gas apakah yang paling banyak terkandung di atmosfer Bumi?', 3),
-(7, 7, 'Siapakah tokoh yang terkenal sebagai penemu bola lampu pijar praktis?', 3),
-(8, 8, 'Mata uang resmi yang digunakan di negara Korea Selatan adalah...', 4),
-(9, 9, 'Berapakah jumlah warna primer dalam teori dasar lingkaran warna (RYB)?', 4),
-(10, 10, 'Lukisan legendaris Mona Lisa dibuat oleh seniman ternama dunia bernama...', 4);
+(6, 6, 'Gas apakah yang paling banyak terkandung di atmosfer Bumi?', 2),
+(7, 7, 'Siapakah tokoh yang terkenal sebagai penemu bola lampu pijar praktis?', 2),
+(8, 8, 'Mata uang resmi yang digunakan di negara Korea Selatan adalah...', 3),
+(9, 9, 'Berapakah jumlah warna primer dalam teori dasar lingkaran warna (RYB)?', 3),
+(10, 10, 'Lukisan legendaris Mona Lisa dibuat oleh seniman ternama dunia bernama...', 3);
 
 INSERT INTO `jawaban` (`idsoal`, `isi_jawaban`, `benarkah`) VALUES
 (1, 'Ipin', 1),

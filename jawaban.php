@@ -1,5 +1,4 @@
 <?php
-
 require_once("parent.php");
 
 class jawaban extends orangtua {
