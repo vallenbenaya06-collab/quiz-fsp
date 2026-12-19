@@ -10,8 +10,19 @@ $jawabanObj = new jawaban();
 $daftar_halaman = $soalObj->getAllPages();
 $total_halaman = count($daftar_halaman);
 
-$halaman_saat_ini = (isset($_POST['halaman_saat_ini']) && is_numeric($_POST['halaman_saat_ini'])) ? (int)$_POST['halaman_saat_ini'] : (isset($daftar_halaman[0]) ? $daftar_halaman[0] : 1);
-$tombol = isset($_POST['tombol']) ? $_POST['tombol'] : 'Next';
+if (isset($_POST['halaman_saat_ini']) && is_numeric($_POST['halaman_saat_ini'])) {
+    $halaman_saat_ini = (int)$_POST['halaman_saat_ini'];
+} elseif (isset($daftar_halaman[0])) {
+    $halaman_saat_ini = $daftar_halaman[0];
+} else {
+    $halaman_saat_ini = 1;
+}
+
+if (isset($_POST['tombol'])) {
+    $tombol = $_POST['tombol'];
+} else {
+    $tombol = 'Next';
+}
 
 // Simpan jawaban ke session
 if (isset($_POST['jawaban']) && is_array($_POST['jawaban'])) {
@@ -33,7 +44,7 @@ if ($posisi === false) {
 $pesan_error = "";
 $page_tujuan = $halaman_saat_ini;
 
-if ($tombol === 'Next') {
+if ($tombol == 'Next') {
     $soal_halaman_ini = $soalObj->getSoalByHalaman($halaman_saat_ini);
     $lengkap = true;
     foreach ($soal_halaman_ini as $s) {
@@ -53,7 +64,7 @@ if ($tombol === 'Next') {
             $page_tujuan = $daftar_halaman[$total_halaman - 1];
         }
     }
-} elseif ($tombol === 'Previous') {
+} elseif ($tombol == 'Previous') {
     if ($posisi > 0) {
         $page_tujuan = $daftar_halaman[$posisi - 1];
     } else {
@@ -66,8 +77,8 @@ if ($posisi_tujuan === false) {
     $posisi_tujuan = 0;
 }
 
-$is_first_page = ($posisi_tujuan === 0);
-$is_last_page = ($posisi_tujuan === $total_halaman - 1);
+$is_first_page = ($posisi_tujuan == 0);
+$is_last_page = ($posisi_tujuan == $total_halaman - 1);
 
 $list_soal = $soalObj->getSoalByHalaman($page_tujuan);
 ?>
@@ -88,7 +99,7 @@ $list_soal = $soalObj->getSoalByHalaman($page_tujuan);
     <?php foreach ($list_soal as $s): ?>
         <article class="soal-card">
             <div class="soal-judul">
-                <?php echo $s['nomor'] . ". " . htmlentities((string)$s['pertanyaan']); ?>
+                <?php echo $s['nomor'] . ". " . htmlentities($s['pertanyaan']); ?>
             </div>
 
             <?php $list_jawaban = $jawabanObj->getJawabanBySoal($s['idsoal']); ?>
@@ -103,7 +114,7 @@ $list_soal = $soalObj->getSoalByHalaman($page_tujuan);
                     <li class="opsi-item">
                         <label>
                             <input type="radio" name="jawaban[<?php echo $s['idsoal']; ?>]" data-idsoal="<?php echo $s['idsoal']; ?>" value="<?php echo $j['idjawaban']; ?>" <?php echo $checked; ?>>
-                            <?php echo htmlentities((string)$j['isi_jawaban']); ?>
+                            <?php echo htmlentities($j['isi_jawaban']); ?>
                         </label>
                     </li>
                 <?php endforeach; ?>
@@ -114,14 +125,14 @@ $list_soal = $soalObj->getSoalByHalaman($page_tujuan);
 
 <div class="nav-buttons">
     <?php if (!$is_first_page): ?>
-        <input type="submit" id="btn-prev" name="tombol" value="Previous" class="btn">
+        <input type="button" id="btn-prev" name="tombol" value="Previous" class="btn">
     <?php endif; ?>
 
     <div class="nav-buttons-right">
         <?php if ($is_last_page): ?>
             <input type="submit" id="btn-next-akhir" name="tombol" value="Next" class="btn btn-primary">
         <?php else: ?>
-            <input type="submit" id="btn-next" name="tombol" value="Next" class="btn btn-primary">
+            <input type="button" id="btn-next" name="tombol" value="Next" class="btn btn-primary">
         <?php endif; ?>
     </div>
 </div>

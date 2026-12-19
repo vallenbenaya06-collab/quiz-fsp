@@ -32,12 +32,15 @@ $skor_akhir = 0;
                 <?php foreach ($semua_soal as $s): ?>
                     <?php
                     $idsoal = (int)$s['idsoal'];
-                    $jawaban_user_id = isset($_SESSION['jawaban_user'][$idsoal]) ? (int)$_SESSION['jawaban_user'][$idsoal] : null;
+                    $jawaban_user_id = null;
+                    if (isset($_SESSION['jawaban_user'][$idsoal])) {
+                        $jawaban_user_id = (int)$_SESSION['jawaban_user'][$idsoal];
+                    }
 
                     $isi_user = "Tidak dijawab";
                     $is_benar = false;
 
-                    if ($jawaban_user_id !== null) {
+                    if ($jawaban_user_id != null) {
                         $data_user = $jawabanObj->getJawabanById($jawaban_user_id);
                         if ($data_user) {
                             $isi_user = $data_user['isi_jawaban'];
@@ -49,25 +52,29 @@ $skor_akhir = 0;
                         $skor_akhir += 10;
                     } else {
                         $data_benar = $jawabanObj->getJawabanBenar($idsoal);
-                        $isi_benar = $data_benar ? $data_benar['isi_jawaban'] : "-";
+                        if ($data_benar) {
+                            $isi_benar = $data_benar['isi_jawaban'];
+                        } else {
+                            $isi_benar = "-";
+                        }
                     }
                     ?>
 
                     <div class="kesimpulan-item">
                         <div class="kesimpulan-pertanyaan">
-                            <?php echo $s['nomor'] . ". " . htmlentities((string)$s['pertanyaan']); ?>
+                            <?php echo $s['nomor'] . ". " . htmlentities($s['pertanyaan']); ?>
                         </div>
 
                         <?php if ($is_benar): ?>
                             <div class="jawaban-user">
-                                Jawaban user : <?php echo htmlentities((string)$isi_user); ?> <span class="teks-benar">(benar)</span>
+                                Jawaban user : <?php echo htmlentities($isi_user); ?> <span class="teks-benar">(benar)</span>
                             </div>
                         <?php else: ?>
                             <div class="jawaban-user">
-                                Jawaban user : <?php echo htmlentities((string)$isi_user); ?> <span class="teks-salah">(salah)</span>
+                                Jawaban user : <?php echo htmlentities($isi_user); ?> <span class="teks-salah">(salah)</span>
                             </div>
                             <div class="jawaban-benar">
-                                Jawaban benar : <?php echo htmlentities((string)$isi_benar); ?>
+                                Jawaban benar : <?php echo htmlentities($isi_benar); ?>
                             </div>
                         <?php endif; ?>
                     </div>

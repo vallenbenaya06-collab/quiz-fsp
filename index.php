@@ -4,7 +4,7 @@ session_start();
 require_once("soal.php");
 require_once("jawaban.php");
 
-if (isset($_GET['action']) && $_GET['action'] === 'reset') {
+if (isset($_GET['action']) && $_GET['action'] == 'reset') {
     unset($_SESSION['jawaban_user']);
     unset($_SESSION['apakah_benar']);
     header("Location: index.php");
@@ -18,11 +18,19 @@ $daftar_halaman = $soalObj->getAllPages();
 $total_halaman = count($daftar_halaman);
 
 $pesan_error = "";
-$page = isset($daftar_halaman[0]) ? $daftar_halaman[0] : 1;
+if (isset($daftar_halaman[0])) {
+    $page = $daftar_halaman[0];
+} else {
+    $page = 1;
+}
 
 // Proses submit halaman terakhir
-if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $halaman_saat_ini = (isset($_POST['halaman_saat_ini']) && is_numeric($_POST['halaman_saat_ini'])) ? (int)$_POST['halaman_saat_ini'] : $page;
+if (isset($_POST['tombol'])) {
+    if (isset($_POST['halaman_saat_ini']) && is_numeric($_POST['halaman_saat_ini'])) {
+        $halaman_saat_ini = (int)$_POST['halaman_saat_ini'];
+    } else {
+        $halaman_saat_ini = $page;
+    }
 
     if (isset($_POST['jawaban']) && is_array($_POST['jawaban'])) {
         foreach ($_POST['jawaban'] as $idsoal => $idjawaban) {
@@ -58,8 +66,8 @@ if ($posisi === false) {
     $posisi = 0;
 }
 
-$is_first_page = ($posisi === 0);
-$is_last_page = ($total_halaman > 0 && $posisi === $total_halaman - 1);
+$is_first_page = ($posisi == 0);
+$is_last_page = ($total_halaman > 0 && $posisi == $total_halaman - 1);
 
 $list_soal = $soalObj->getSoalByHalaman($page);
 ?>
@@ -101,7 +109,7 @@ $list_soal = $soalObj->getSoalByHalaman($page);
                         <?php foreach ($list_soal as $s): ?>
                             <article class="soal-card">
                                 <div class="soal-judul">
-                                    <?php echo $s['nomor'] . ". " . htmlentities((string)$s['pertanyaan']); ?>
+                                    <?php echo $s['nomor'] . ". " . htmlentities($s['pertanyaan']); ?>
                                 </div>
 
                                 <?php $list_jawaban = $jawabanObj->getJawabanBySoal($s['idsoal']); ?>
@@ -116,7 +124,7 @@ $list_soal = $soalObj->getSoalByHalaman($page);
                                         <li class="opsi-item">
                                             <label>
                                                 <input type="radio" name="jawaban[<?php echo $s['idsoal']; ?>]" data-idsoal="<?php echo $s['idsoal']; ?>" value="<?php echo $j['idjawaban']; ?>" <?php echo $checked; ?>>
-                                                <?php echo htmlentities((string)$j['isi_jawaban']); ?>
+                                                <?php echo htmlentities($j['isi_jawaban']); ?>
                                             </label>
                                         </li>
                                     <?php endforeach; ?>
@@ -127,14 +135,14 @@ $list_soal = $soalObj->getSoalByHalaman($page);
 
                     <div class="nav-buttons">
                         <?php if (!$is_first_page): ?>
-                            <input type="submit" id="btn-prev" name="tombol" value="Previous" class="btn">
+                            <input type="button" id="btn-prev" name="tombol" value="Previous" class="btn">
                         <?php endif; ?>
 
                         <div class="nav-buttons-right">
                             <?php if ($is_last_page): ?>
                                 <input type="submit" id="btn-next-akhir" name="tombol" value="Next" class="btn btn-primary">
                             <?php else: ?>
-                                <input type="submit" id="btn-next" name="tombol" value="Next" class="btn btn-primary">
+                                <input type="button" id="btn-next" name="tombol" value="Next" class="btn btn-primary">
                             <?php endif; ?>
                         </div>
                     </div>
@@ -144,34 +152,30 @@ $list_soal = $soalObj->getSoalByHalaman($page);
     </main>
 
     <script>
-        $(document).ready(function() {
-            function kirimAjax(tombol) {
-                var halaman = $("#halaman_saat_ini").val();
-                var jawaban = {};
+        function kirimAjax(tombol) {
+            var halaman = $("#halaman_saat_ini").val();
+            var jawaban = {};
 
-                $("input[type='radio']:checked").each(function() {
-                    var idsoal = $(this).attr("data-idsoal");
-                    jawaban[idsoal] = $(this).val();
-                });
-
-                $.post("ajax_soal.php", {
-                    halaman_saat_ini: halaman,
-                    tombol: tombol,
-                    jawaban: jawaban
-                }).done(function(data) {
-                    $("#area-soal").html(data);
-                });
-            }
-
-            $("body").on("click", "#btn-next", function(e) {
-                e.preventDefault();
-                kirimAjax("Next");
+            $("input[type='radio']:checked").each(function() {
+                var idsoal = $(this).attr("data-idsoal");
+                jawaban[idsoal] = $(this).val();
             });
 
-            $("body").on("click", "#btn-prev", function(e) {
-                e.preventDefault();
-                kirimAjax("Previous");
+            $.post("ajax_soal.php", {
+                halaman_saat_ini: halaman,
+                tombol: tombol,
+                jawaban: jawaban
+            }).done(function(data) {
+                $("#area-soal").html(data);
             });
+        }
+
+        $("body").on("click", "#btn-next", function() {
+            kirimAjax("Next");
+        });
+
+        $("body").on("click", "#btn-prev", function() {
+            kirimAjax("Previous");
         });
     </script>
 </body>
